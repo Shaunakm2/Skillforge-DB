@@ -179,8 +179,10 @@
       getSession: async () => { load(); return { data: { session } }; },
       getUser: async () => { load(); return ({ data: { user: session && { ...session.user, app_metadata: { must_change: !!(members.find(m => m.user_id === session.user.id) || {}).must_change } } } }); },
       signInWithPassword: async ({ email, password }) => { const m = members.find(x => x.email === String(email).toLowerCase()); if (!m || m.password !== password) return { data: null, error: { message: 'Invalid login credentials' } };
-        session = { access_token: 'at-' + m.user_id, user: { id: m.user_id, email: m.email } }; save(); return { data: { user: session.user, session }, error: null }; },
-      setSession: async ({ access_token }) => { const id = access_token.slice(3), m = members.find(x => x.user_id === id); session = { access_token, user: { id, email: m.email } }; return { error: null }; },
+        const metadata = { must_change: !!m.must_change };
+        const claims = btoa(JSON.stringify({ sub: m.user_id, app_metadata: metadata }));
+        session = { access_token: 'fixture.' + claims + '.fixture', user: { id: m.user_id, email: m.email, app_metadata: metadata } }; save(); return { data: { user: session.user, session }, error: null }; },
+      setSession: async ({ access_token }) => { const id = JSON.parse(atob(access_token.split('.')[1])).sub, m = members.find(x => x.user_id === id); session = { access_token, user: { id, email: m.email } }; return { error: null }; },
       signOut: async () => { session = null; save(); return {}; }, refreshSession: async () => ({}), onAuthStateChange: () => ({}), signInWithOAuth: async () => ({}),
       resetPasswordForEmail: async () => ({ error: null }),
     },

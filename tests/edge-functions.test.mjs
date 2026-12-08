@@ -171,5 +171,5 @@ test('v41.21: the App settings default password is used for new logins and reset
   const learning = await load('learning', T, ENV);
   assert.strictEqual((await learning({ action: 'changePassword', org: 'o', password: 'Welcome@2026' }, { token: jwt({ sub: 'U-L' }) })).status, 400);
   const T2 = world(), c2 = await load('admin-users', T2, ENV);
-  assert.strictEqual((await (await c2({ action: 'create', org: 'o', email: 'm@x.co', empId: 'M1', name: 'M' }, { token: tok })).json()).tempPassword, 'Pass@123', 'no App setting: Pass@123');
+  assert.strictEqual((await (await c2({ action: 'create', org: 'o', email: 'm@x.co', empId: 'M1', name: 'Mira' }, { token: tok })).json()).tempPassword, 'Pass@123', 'no App setting: Pass@123');
 });

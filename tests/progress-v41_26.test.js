@@ -19,6 +19,15 @@ test('weekend days come from platform.defaults.weekendDays; all seven off is ref
   P.configure({});
   assert.equal(P.workingDaysBetween('2026-10-16', '2026-10-19', []), 1);
 });
+test('a seven-day working week is distinct from missing settings', () => {
+  P.configure({ platform: { defaults: { weekendDays: [] } } });
+  assert.equal(P.workingDeadline('2026-10-16', 2, []), '2026-10-17');
+  P.configure({});
+  assert.equal(P.workingDeadline('2026-10-16', 2, []), '2026-10-19');
+});
+test('a long deadline can span more than 800 days with a one-day working week', () => {
+  assert.equal(P.workingDeadline('2026-10-16', 121, [], [0,1,2,3,4,6]), P.plus('2026-10-16', 840));
+});
 test('unknown dates give no value, not 0 and not an invented date', () => {
   assert.equal(P.workingDaysBetween('', '2026-10-23', []), null);
   assert.equal(P.workingDaysBetween('2026-10-16', '', []), null);
