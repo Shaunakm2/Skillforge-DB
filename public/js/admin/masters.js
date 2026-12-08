@@ -153,9 +153,9 @@ SkillforgeApp.prototype.amMasters = function (c) {
     mdIsApp: tab === 'app',
     pfFeats: PLATFORM_FEATS.map(([k, l, d]) => ({ l, d, ...UI.toggle(PF.feat[k] !== false, () => setPF(p => { p.feat[k] = p.feat[k] === false; })) })),
     pfD: DF, setPfPw: e => this.setState({ pfDraft: { ...DF, password: e.target.value } }), setPfDue: e => this.setState({ pfDraft: { ...DF, dueDays: e.target.value } }), setPfEss: e => this.setState({ pfDraft: { ...DF, essDays: e.target.value } }), setPfIdle: e => this.setState({ pfDraft: { ...DF, idleMins: e.target.value } }), pfIdle: DF.idleMins == null ? 30 : DF.idleMins,
-    pfWkDays: [1, 2, 3, 4, 5, 6, 0].map(d => UI.chip(WK.includes(d) ? 1 : 0, 1, WK_NAMES[d].slice(0, 3), () => {
+    pfWkDays: [1, 2, 3, 4, 5, 6, 0].map(d => ({ selected: WK.includes(d), ...UI.chip(WK.includes(d) ? 1 : 0, 1, WK_NAMES[d].slice(0, 3), () => {
       if (!WK.includes(d) && WK.length >= 6) return this.toastMsg('Weekend days: keep at least one working day');
-      this.setState({ pfDraft: { ...DF, weekendDays: (WK.includes(d) ? WK.filter(x => x !== d) : WK.concat([d])).sort((x, y) => x - y) } }); })),
+      this.setState({ pfDraft: { ...DF, weekendDays: (WK.includes(d) ? WK.filter(x => x !== d) : WK.concat([d])).sort((x, y) => x - y) } }); }) })),
     pfDirty: !!s.pfDraft, pfDiscard: () => this.setState({ pfDraft:null }),
     pfSave: () => { const pw = String(DF.password || ''), due = parseInt(DF.dueDays, 10), ess = parseInt(DF.essDays, 10), idle = DF.idleMins == null || DF.idleMins === '' ? 30 : parseInt(DF.idleMins, 10);
       if (pw.length < 8 || pw.length > 72 || !/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/\d/.test(pw)) return this.toastMsg('Default password: at least 8 characters with an upper-case letter, a lower-case letter and a number (Supabase refuses anything weaker)');

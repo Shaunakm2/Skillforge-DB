@@ -20,9 +20,10 @@ const Progress = (() => {
   const WEEKEND_DEFAULT = [0, 6]; let WEEKEND = WEEKEND_DEFAULT;
   const cleanWeekend = v => { const a = Array.isArray(v) ? [...new Set(v.map(Number))].filter(n => Number.isInteger(n) && n >= 0 && n <= 6) : null; return a && a.length < 7 ? a : WEEKEND_DEFAULT; };
   const setWeekend = v => { WEEKEND = cleanWeekend(v); return WEEKEND; };
-  let weekendKey = '';   // configure() runs on every lookup: only rebuild when the saved setting changed
-  const configure = s => { const d = s && s.platform && s.platform.defaults, k = d && Array.isArray(d.weekendDays) ? d.weekendDays.join(',') : '';
-    if (k !== weekendKey) { weekendKey = k; setWeekend(k ? d.weekendDays : WEEKEND_DEFAULT); } };
+  let weekendKey;   // configure() runs on every lookup: only rebuild when the saved setting changed
+  const configure = s => { const d = s && s.platform && s.platform.defaults;
+    const days = d && Array.isArray(d.weekendDays) ? d.weekendDays : WEEKEND_DEFAULT, k = days.join(',');
+    if (k !== weekendKey) { weekendKey = k; setWeekend(days); } };
   const weekend = (k, days) => { const w = new Date(k + 'T12:00:00').getDay(); return (days ? cleanWeekend(days) : WEEKEND).includes(w); };
   /* v41.26: "today" in the organisation's time zone (ORG_TIMEZONE in js/config.js, default Asia/Kolkata: the same zone the server uses for
    * completion dates), not the browser's. Use it where TODAY_KEY is defined. */
@@ -69,7 +70,8 @@ const Progress = (() => {
   function workingDeadline(start, days, holidays, weekendDays) {
     if (!start) return '';
     const hol = new Set((holidays || []).map(h => h.date)); let k = start, n = 0, guard = 0;
-    while (guard++ < 800) { if (!weekend(k, weekendDays) && !hol.has(k)) { n++; if (n >= days) return k; } k = plus(k, 1); }
+    const limit = 7 * (Math.max(1, Number(days) || 1) + hol.size);
+    while (guard++ < limit) { if (!weekend(k, weekendDays) && !hol.has(k)) { n++; if (n >= days) return k; } k = plus(k, 1); }
     return k;
   }
   /* Working days after `from` up to and including `to`. null when either date is unknown: callers must treat that as "no value", not 0. */

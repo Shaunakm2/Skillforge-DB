@@ -350,8 +350,8 @@
   <div class="course-catalog-5">
     <span class="course-catalog-6">Show:</span>
     <sf-for list="{{ relChips }}" as="ch"><button class="course-catalog-7" on-click="{{ ch.pick }}" style="border:1px solid {{ ch.border }};background:{{ ch.bg }};color:{{ ch.fg }}">{{ ch.label }}</button></sf-for>
-    <sf-if value="{{ catHasLevels }}"><sf-select class="ui-31" value="{{ catLvl }}" on-change="{{ setCatLvl }}"><sf-for list="{{ lvlOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select></sf-if>
-    <sf-select class="ui-31" value="{{ catSt }}" on-change="{{ setCatSt }}"><sf-for list="{{ stOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select>
+    <sf-if value="{{ catHasLevels }}"><sf-select class="ui-31" aria-label="Course level" value="{{ catLvl }}" on-change="{{ setCatLvl }}"><sf-for list="{{ lvlOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select></sf-if>
+    <sf-select class="ui-31" aria-label="Course status" value="{{ catSt }}" on-change="{{ setCatSt }}"><sf-for list="{{ stOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select>
   </div>
   <div class="course-catalog-8">
     <sf-for list="{{ catalogList }}" as="c">
@@ -1008,7 +1008,7 @@
   <div class="course-builder-1">
     <div class="course-builder-2">
       <div class="course-builder-3"><span class="course-builder-4" style="background:{{ pubBg }};color:{{ pubFg }}">{{ pubLabel }}</span><span class="ui-13">Autosaved just now</span></div>
-      <input maxlength="120" class="course-builder-5" value="{{ bTitle }}" on-input="{{ setBTitle }}">
+      <input maxlength="120" class="course-builder-5" aria-label="Course title" value="{{ bTitle }}" on-input="{{ setBTitle }}">
     </div>
     <button class="ui-60" on-click="{{ previewCourse }}">Preview</button>
     <button class="course-builder-6 hover-8" on-click="{{ publish }}">{{ publishLabel }}</button>
@@ -2240,6 +2240,10 @@
         <label class="ui-61"><span class="ui-5">Due date for new assignments and approved requests (days from today)</span><input class="ovl-21" type="number" min="1" max="365" value="{{ pfD.dueDays }}" on-input="{{ setPfDue }}"></label>
         <label class="ui-61"><span class="ui-5">Essential training for new joiners (working days, default for new courses)</span><input class="ovl-21" type="number" min="1" max="365" value="{{ pfD.essDays }}" on-input="{{ setPfEss }}"></label>
         <label class="ui-61"><span class="ui-5">Sign people out after inactivity (minutes; 0 = never; never less than 45 when connected)</span><input class="ovl-21" type="number" min="0" max="480" value="{{ pfIdle }}" on-input="{{ setPfIdle }}"></label>
+        <fieldset class="weekend-days"><legend class="ui-5">Weekend days</legend>
+          <p class="ui-6">Choose the days to skip for essential-training deadlines. Batch calendars have their own settings.</p>
+          <div class="ui-63"><sf-for list="{{ pfWkDays }}" as="o"><button type="button" class="ovl-25" aria-pressed="{{ o.selected }}" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div>
+        </fieldset>
         <sf-if value="{{ pfDirty }}"><div class="ui-87"><button class="ui-60" on-click="{{ pfDiscard }}">Discard</button><button class="ui-91" on-click="{{ pfSave }}">Save defaults</button></div></sf-if></div>
       <div class="ui-70 bt-pad bt-col"><div class="ui-8">Everything else you can customise</div>
         <sf-for list="{{ pfWhere }}" as="w"><button class="pf-where" on-click="{{ w.go }}"><span class="ui-12"><span class="ui-95">{{ w.t }}</span><span class="ui-6">{{ w.d }}</span></span><span class="set-go">→</span></button></sf-for></div>
