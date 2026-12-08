@@ -2327,3 +2327,24 @@ html:has(.sf-l2),body:has(.sf-l2){height:100%;overflow:hidden}
 @media(min-width:901px){.sf-l2-side{margin-block:auto}}
 @media(max-height:760px){.sf-l2{padding-top:32px!important;padding-bottom:32px!important}}
 @media(max-height:600px){.sf-l2{padding-top:24px!important;padding-bottom:24px!important}.sf-l2-brand{margin-top:0!important}}
+
+.weekend-days { min-width: 0; margin: 0; padding: 0; border: 0; }
+.weekend-days .ui-63 { flex-wrap: wrap; }
+.weekend-days button { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 640px) {
+  .question-bank-14, .qb-tag, .course-builder-18, .course-builder-21 { min-width: 36px; min-height: 36px; }
+  .course-builder-20 { grid-template-columns: minmax(0, 1fr); }
+  .course-builder-2 { flex-basis: 100%; min-width: 0; }
+  .admin-analytics-5 { grid-template-columns: minmax(0, 1fr); }
+
+  .admin-analytics-20 .sf-label-row { flex-direction: column; align-items: stretch; }
+  .admin-analytics-20 select { width: 100%; min-width: 0; }
+  .admin-analytics-16, .admin-analytics-17 {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 6px; padding: 12px 8px; overflow-wrap: anywhere;
+  }
+  .admin-analytics-17 .ui-40 { white-space: normal; min-width: 0; }
+  .admin-analytics-17 .admin-analytics-19 { display: none; }
+  .admin-analytics-21 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 42px; }
+}
