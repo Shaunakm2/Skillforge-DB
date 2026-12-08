@@ -21,64 +21,68 @@
 <sf-if value="{{ booting }}"><div class="sf-boot" role="status" aria-live="polite"><span class="sf-boot-logo">S</span><span class="sf-boot-txt">Loading Skillforge…</span></div></sf-if>
 
 <sf-if value="{{ notAuthed }}">
-<div class="sf-l2" data-screen-label="Sign in" on-pointermove="{{ lgParallax }}">
-  <div class="lgx" aria-hidden="true">
-    <span class="lgx-i lgx-ring1" data-d="18"></span>
-    <span class="lgx-i lgx-ring2" data-d="-26"></span>
-    <span class="lgx-i lgx-blob" data-d="12"></span>
-    <span class="lgx-i lgx-sq" data-d="-34"></span>
-    <span class="lgx-i lgx-tri" data-d="30"></span>
-    <span class="lgx-i lgx-dot1" data-d="-40"></span>
-    <span class="lgx-i lgx-dot2" data-d="46"></span>
-    <span class="lgx-i lgx-star s1" data-d="22">✦</span>
-    <span class="lgx-i lgx-star s2" data-d="-18">✦</span>
-    <span class="lgx-i lgx-star s3" data-d="36">✧</span>
-    <span class="lgx-i lgx-star s4" data-d="-30">✦</span>
-    <span class="lgx-i lgx-star s5" data-d="14">✧</span>
-  </div>
+<div class="sf-l2" data-screen-label="Sign in">
   <div class="sf-l2-brand">
-    <div class="sf-l2-logo" style="background:{{ brandAccent }}">{{ brandInitial }}</div>
+    <sf-if value="{{ brLogoOn }}"><img class="sf-l2-logo-img" src="{{ brLogoSrc }}" alt="{{ brandName }} logo" style="display:block;height:52px;width:auto;max-width:220px;object-fit:contain"></sf-if><sf-if value="{{ brLogoOff }}"><div class="sf-l2-logo" style="background:{{ brandAccent }}">{{ brandInitial }}</div></sf-if>
     <div class="sf-l2-name">{{ brandName }}</div>
     <div class="sf-l2-tag">{{ brandMsg }}</div>
   </div>
   <div class="sf-l2-side">
     <div class="sf-l2-card">
       <sf-if value="{{ lgSignin }}">
-        <h1 class="sf-l2-h">Sign in</h1>
-        <sf-if value="{{ brandMsg }}"><p class="sf-l2-msg">{{ brandMsg }}</p></sf-if>
+        <div class="sf-l2-head">
+          <h1 class="sf-l2-h">Sign in</h1>
+          <sf-if value="{{ brandMsg }}"><p class="sf-l2-msg">{{ brandMsg }}</p></sf-if>
+        </div>
         <sf-if value="{{ lgSetupErr }}"><div class="sf-login-err" role="alert">{{ lgSetupErr }}</div></sf-if>
-        <div class="ui-61"><label class="sf-l2-label" for="sf-user">Username</label><input maxlength="254" id="sf-user" class="sf-in" autocomplete="username" value="{{ lg.email }}" on-input="{{ setLgEmail }}" on-keydown="{{ lgKey }}" placeholder="name@company.com" type="email" autocomplete="email"></div>
-        <div class="ui-61"><label class="sf-l2-label" for="sf-pw">Password</label>
-          <span class="sf-pw"><input id="sf-pw" class="sf-in" type="{{ lgPwType }}" autocomplete="current-password" value="{{ lg.pw }}" on-input="{{ setLgPw }}" on-keydown="{{ lgKey }}" placeholder="Password"><button class="sf-pw-eye" on-click="{{ toggleLgShow }}" aria-label="{{ lgShowLabel }} password">{{ lgShowLabel }}</button></span></div>
-        <button class="sf-check" role="checkbox" aria-checked="{{ lgRemOn }}" on-click="{{ lgRemember }}"><span class="sf-check-box"><sf-if value="{{ lgRemOn }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4"><path d="M5 12l5 5 9-10"></path></svg></sf-if></span>Remember me</button>
-        <div class="ui-6 sf-rem-hint">{{ lgRemHint }}</div>
-        <sf-if value="{{ lgErr }}"><div class="sf-login-err" role="alert">{{ lg.err }}</div></sf-if>
-        <button class="sf-login-btn" on-click="{{ doLogin }}" disabled="{{ lgBusy }}" style="background:{{ brandAccent }}">{{ lgBtnLabel }}</button>
-        <button class="sf-link sf-center" on-click="{{ goForgot }}">Forgot password?</button>
+        <sf-if value="{{ lgInfo }}"><div class="sf-login-info" role="status"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4M12 8h.01"></path></svg><span>{{ lg.info }}</span></div></sf-if>
+        <div class="sf-field">
+          <label class="sf-l2-label" for="sf-user">Username</label>
+          <span class="sf-fld"><svg class="sf-fld-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg><input maxlength="254" id="sf-user" class="sf-in" type="text" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" value="{{ lg.email }}" on-input="{{ setLgEmail }}" on-keydown="{{ lgKey }}" placeholder="Work email or employee ID"></span>
+        </div>
+        <div class="sf-field">
+          <label class="sf-l2-label" for="sf-pw">Password</label>
+          <span class="sf-fld"><svg class="sf-fld-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><input id="sf-pw" class="sf-in sf-in-pw" type="{{ lgPwType }}" autocomplete="current-password" value="{{ lg.pw }}" on-input="{{ setLgPw }}" on-keydown="{{ lgKey }}" placeholder="Password"><button class="sf-pw-eye" type="button" on-click="{{ toggleLgShow }}" aria-pressed="{{ lgPwShown }}" aria-label="{{ lgShowLabel }} password" title="{{ lgShowLabel }} password"><sf-if value="{{ lgPwHidden }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></sf-if><sf-if value="{{ lgPwShown }}"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><path d="M1 1l22 22"></path></svg></sf-if></button></span>
+          <sf-if value="{{ lgCaps }}"><div class="sf-caps" role="status">Caps Lock is on</div></sf-if>
+        </div>
+        <div class="sf-l2-row">
+          <button class="sf-check" role="checkbox" aria-checked="{{ lgRemOn }}" aria-describedby="sf-rem-hint" title="{{ lgRemHint }}" on-click="{{ lgRemember }}"><span class="sf-check-box"><sf-if value="{{ lgRemOn }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="4"><path d="M5 12l5 5 9-10"></path></svg></sf-if></span>Remember me</button>
+          <span class="sf-sr" id="sf-rem-hint">{{ lgRemHint }}</span>
+          <button class="sf-link sf-forgot" on-click="{{ goForgot }}">Forgot password?</button>
+        </div>
+        <sf-if value="{{ lgErr }}"><div class="sf-login-err" role="alert"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{ lg.err }}</span></div></sf-if>
+        <button class="sf-login-btn" on-click="{{ doLogin }}" disabled="{{ lgBusy }}" aria-busy="{{ lgBusy }}" style="background:{{ brandAccent }}"><sf-if value="{{ lgBusy }}"><span class="sf-spin" aria-hidden="true"></span></sf-if>{{ lgBtnLabel }}</button>
         <sf-if value="{{ lgShowDemo }}"><div class="sf-demo2"><span class="sf-demo2-l">Try a demo account <i>password {{ demoPw }}</i></span>
           <div class="sf-demo2-row"><sf-for list="{{ demoAccounts }}" as="d"><button class="sf-demo2-b" on-click="{{ d.pick }}" title="{{ d.name }}" style="border-color:{{ d.bd }};background:{{ d.bg }}"><b class="sf-demo2-r" style="color:{{ d.fg }}">{{ d.role }}</b><i class="sf-demo2-n">{{ d.first }}</i></button></sf-for></div></div></sf-if>
       </sf-if>
       <sf-if value="{{ lgNewPw }}">
-        <button class="sf-link sf-back" on-click="{{ cancelNewPw }}">← Back to sign in</button>
-        <h1 class="sf-l2-h">{{ lgNewPwTitle }}</h1>
-        <p class="sf-login-msg">{{ lgNewPwMsg }}</p>
-        <div class="ui-61"><label class="sf-l2-label" for="sf-np1">New password</label><input id="sf-np1" class="sf-in" type="password" maxlength="72" autocomplete="new-password" value="{{ lg.npw }}" on-input="{{ setLgNew }}"></div>
-        <div class="ui-61"><label class="sf-l2-label" for="sf-np2">Repeat it</label><input id="sf-np2" class="sf-in" type="password" maxlength="72" autocomplete="new-password" value="{{ lg.npw2 }}" on-input="{{ setLgNew2 }}"></div>
-        <sf-if value="{{ lgErr }}"><div class="sf-login-err" role="alert">{{ lg.err }}</div></sf-if>
-        <button class="sf-login-btn" on-click="{{ saveNewPw }}" disabled="{{ lgBusy }}" style="background:{{ brandAccent }}">Save and continue</button>
+        <button class="sf-link sf-back" on-click="{{ cancelNewPw }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Back to sign in</button>
+        <div class="sf-l2-head">
+          <h1 class="sf-l2-h">{{ lgNewPwTitle }}</h1>
+          <p class="sf-l2-msg">{{ lgNewPwMsg }}</p>
+        </div>
+        <div class="sf-field"><label class="sf-l2-label" for="sf-np1">New password</label><span class="sf-fld"><svg class="sf-fld-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><input id="sf-np1" class="sf-in" type="password" maxlength="72" autocomplete="new-password" value="{{ lg.npw }}" on-input="{{ setLgNew }}" on-keydown="{{ lgKeyNew }}"></span></div>
+        <div class="sf-field"><label class="sf-l2-label" for="sf-np2">Repeat it</label><span class="sf-fld"><svg class="sf-fld-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><input id="sf-np2" class="sf-in" type="password" maxlength="72" autocomplete="new-password" value="{{ lg.npw2 }}" on-input="{{ setLgNew2 }}" on-keydown="{{ lgKeyNew }}"></span></div>
+        <sf-if value="{{ lgErr }}"><div class="sf-login-err" role="alert"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{ lg.err }}</span></div></sf-if>
+        <button class="sf-login-btn" on-click="{{ saveNewPw }}" disabled="{{ lgBusy }}" aria-busy="{{ lgBusy }}" style="background:{{ brandAccent }}"><sf-if value="{{ lgBusy }}"><span class="sf-spin" aria-hidden="true"></span></sf-if>{{ lgSaveLabel }}</button>
       </sf-if>
       <sf-if value="{{ lgForgot }}">
-        <button class="sf-link sf-back" on-click="{{ goSignin }}">← Back to sign in</button>
-        <h1 class="sf-l2-h">Reset password</h1>
-        <p class="sf-login-msg">Enter your work email and we’ll email you a reset link.</p>
-        <div class="ui-61"><label class="sf-l2-label" for="sf-user2">Work email</label><input maxlength="254" id="sf-user2" class="sf-in" value="{{ lg.email }}" on-input="{{ setLgEmail }}" placeholder="name@company.com" type="email"></div>
-        <sf-if value="{{ lgErr }}"><div class="sf-login-err" role="alert">{{ lg.err }}</div></sf-if>
+        <button class="sf-link sf-back" on-click="{{ goSignin }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Back to sign in</button>
+        <div class="sf-l2-head">
+          <h1 class="sf-l2-h">Reset password</h1>
+          <p class="sf-l2-msg">Enter your work email and we’ll email you a reset link.</p>
+        </div>
+        <div class="sf-field"><label class="sf-l2-label" for="sf-user2">Work email</label><span class="sf-fld"><svg class="sf-fld-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg><input maxlength="254" id="sf-user2" class="sf-in" value="{{ lg.email }}" on-input="{{ setLgEmail }}" on-keydown="{{ lgKeyReset }}" placeholder="name@company.com" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false"></span></div>
+        <sf-if value="{{ lgErr }}"><div class="sf-login-err" role="alert"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg><span>{{ lg.err }}</span></div></sf-if>
         <button class="sf-login-btn" on-click="{{ sendReset }}" style="background:{{ brandAccent }}">Send reset link</button>
       </sf-if>
       <sf-if value="{{ lgSent }}">
-        <button class="sf-link sf-back" on-click="{{ goSignin }}">← Back to sign in</button>
-        <h1 class="sf-l2-h">Check your email</h1>
-        <p class="sf-login-msg">If an account exists for {{ lg.email }}, a reset link is on its way. It expires in 30 minutes.</p>
+        <button class="sf-link sf-back" on-click="{{ goSignin }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"></path></svg>Back to sign in</button>
+        <div class="sf-sent-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-10 6L2 7"></path></svg></div>
+        <div class="sf-l2-head">
+          <h1 class="sf-l2-h">Check your email</h1>
+          <p class="sf-l2-msg">If an account exists for <b>{{ lg.email }}</b>, a reset link is on its way. It only works for a short time, so use it soon. Nothing arrived? Check your spam folder, or ask your L&amp;D administrator to reset your password.</p>
+        </div>
         <button class="sf-login-btn" on-click="{{ goSignin }}" style="background:{{ brandAccent }}">Back to sign in</button>
       </sf-if>
     </div>
@@ -91,7 +95,7 @@
 <header class="hdr-2">
   <div class="hdr-3">
     <button class="hdr-4" on-click="{{ goHomeRole }}">
-      <span class="hdr-5">S</span>
+      <sf-if value="{{ brLogoOn }}"><img src="{{ brLogoSrc }}" alt="" style="display:block;height:34px;width:auto;max-width:120px;object-fit:contain"></sf-if><sf-if value="{{ brLogoOff }}"><span class="hdr-5">S</span></sf-if>
       <span class="hdr-6">Skillforge</span>
     </button>
     <nav class="hdr-7">
@@ -261,7 +265,7 @@
                 <div class="ui-13">{{ c.instructor }} · {{ c.hours }}</div>
                 <div class="learner-dashboard-45">
                   <span class="learner-dashboard-46 f-game">+{{ c.xp }} XP</span>
-                  <span class="ui-13">★ {{ c.rating }}</span>
+                  <sf-if value="{{ c.hasStats }}"><span class="ui-13">★ {{ c.rating }}</span></sf-if>
                 </div>
               </div>
             </button>
@@ -278,9 +282,9 @@
             <div class="learner-dashboard-51"><div><div class="learner-dashboard-52">{{ level }}</div><div class="learner-dashboard-53">LEVEL</div></div></div>
           </div>
           <div>
-            <div class="learner-dashboard-54">Rising Leader</div>
+            <div class="learner-dashboard-54">{{ levelName }}</div>
             <div class="ui-10">{{ xpFmt }} / {{ nextLevelXpFmt }} XP</div>
-            <div class="learner-dashboard-55">#{{ teamRank }} on your team</div>
+            <sf-if value="{{ hasTeamRank }}"><div class="learner-dashboard-55">#{{ teamRank }} on your team</div></sf-if>
           </div>
         </div>
         <div class="learner-dashboard-56">
@@ -346,8 +350,8 @@
   <div class="course-catalog-5">
     <span class="course-catalog-6">Show:</span>
     <sf-for list="{{ relChips }}" as="ch"><button class="course-catalog-7" on-click="{{ ch.pick }}" style="border:1px solid {{ ch.border }};background:{{ ch.bg }};color:{{ ch.fg }}">{{ ch.label }}</button></sf-for>
-    <sf-select class="ui-31" value="{{ catLvl }}" on-change="{{ setCatLvl }}"><sf-for list="{{ lvlOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select>
-    <sf-select class="ui-31" value="{{ catSt }}" on-change="{{ setCatSt }}"><sf-for list="{{ stOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select>
+    <sf-if value="{{ catHasLevels }}"><sf-select class="ui-31" aria-label="Course level" value="{{ catLvl }}" on-change="{{ setCatLvl }}"><sf-for list="{{ lvlOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select></sf-if>
+    <sf-select class="ui-31" aria-label="Course status" value="{{ catSt }}" on-change="{{ setCatSt }}"><sf-for list="{{ stOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select>
   </div>
   <div class="course-catalog-8">
     <sf-for list="{{ catalogList }}" as="c">
@@ -359,7 +363,7 @@
         </div>
         <div class="course-catalog-12">
           <div class="course-catalog-13">{{ c.title }}</div>
-          <div class="ui-13">{{ c.instructor }} · {{ c.hours }} · {{ c.level }}</div>
+          <div class="ui-13">{{ c.instructor }} · {{ c.hours }}<sf-if value="{{ c.hasLevel }}"> · {{ c.level }}</sf-if></div>
           <sf-if value="{{ c.showProg }}"><div class="course-catalog-14">
             <span class="ui-15"><span class="ui-16" style="width:{{ c.pctStr }};background:{{ c.color }}"></span></span>
             <span class="course-catalog-15" style="color:{{ c.statusFg }}">{{ c.status }}</span>
@@ -400,17 +404,17 @@
   <button class="course-overview-1" on-click="{{ goBackFromCourse }}">← Back</button>
   <div class="course-overview-2" style="background:{{ course.heroBg }}">
     <div class="course-overview-3">
-      <div class="ui-32"><span class="course-overview-4">{{ course.cat }}</span><span class="course-overview-4">{{ course.level }}</span></div>
+      <div class="ui-32"><span class="course-overview-4">{{ course.cat }}</span><sf-if value="{{ course.hasLevel }}"><span class="course-overview-4">{{ course.level }}</span></sf-if></div>
       <h1 class="course-overview-5">{{ course.title }}</h1>
       <p class="course-overview-6">{{ course.desc }}</p>
       <div class="course-overview-7">
-        <span>{{ course.instructor }}</span><span>{{ course.hours }}</span><span>{{ totalLessons }} {{ unitLabel }}</span><span>★ {{ course.rating }} ({{ course.learnersFmt }} learners)</span>
+        <span>{{ course.instructor }}</span><span>{{ course.hours }}</span><span>{{ totalLessons }} {{ unitLabel }}</span><sf-if value="{{ course.hasStats }}"><span>★ {{ course.rating }} ({{ course.learnersFmt }} learners)</span></sf-if>
       </div>
     </div>
     <div class="course-overview-8">
       <div class="course-overview-9"><span class="ui-2">Your progress</span><span class="course-overview-10">{{ course.pctStr }}</span></div>
       <div class="course-overview-11"><div class="course-overview-12" style="width:{{ course.pctStr }};background:{{ course.color }}"></div></div>
-      <div class="ui-10">{{ course.doneCount }} of {{ totalLessons }} {{ unitLabel }} · earn <strong class="ui-33">+{{ course.xp }} XP</strong> and a certificate</div>
+      <div class="ui-10">{{ course.doneCount }} of {{ totalLessons }} {{ unitLabel }} · earn <strong class="ui-33">+{{ course.xp }} XP</strong><sf-if value="{{ course.hasCert }}"> and a certificate</sf-if></div>
       <button class="course-overview-13 hover-8" on-click="{{ startCourse }}">{{ course.cta }}</button>
     </div>
   </div>
@@ -467,13 +471,13 @@
         <span class="course-overview-31">{{ course.instructorInitials }}</span>
         <div><div class="ui-2">{{ course.instructor }}</div><div class="ui-10">{{ instructorRole }}</div></div>
       </div>
-      <div class="course-overview-27">
+      <sf-if value="{{ teamHas }}"><div class="course-overview-27">
         <div class="course-overview-32">From your team</div>
         <div class="course-overview-33">
-          <sf-for list="{{ teamFaces }}" as="f"><span class="course-overview-34" style="background:{{ f.av }}">{{ f.initials }}</span></sf-for>
-          <span class="course-overview-35">4 teammates are taking this</span>
+          <sf-for list="{{ teamFaces }}" as="f"><span class="course-overview-34" title="{{ f.name }}" style="background:{{ f.av }}">{{ f.initials }}</span></sf-for>
+          <span class="course-overview-35">{{ teamLine }}</span>
         </div>
-      </div>
+      </div></sf-if>
     </aside>
   </div>
 </div>
@@ -803,7 +807,7 @@
   <div class="progress-and-certificates-1">
     <div class="progress-and-certificates-2 f-game">
       <div class="progress-and-certificates-3"></div>
-      <div class="progress-and-certificates-4">LEVEL {{ level }} · RISING LEADER</div>
+      <div class="progress-and-certificates-4">LEVEL {{ level }} · {{ levelNameUp }}</div>
       <div class="progress-and-certificates-5">{{ xpFmt }} <span class="progress-and-certificates-6">XP</span></div>
       <div class="progress-and-certificates-7"><div class="progress-and-certificates-8" style="width:{{ levelPct }}"></div></div>
       <div class="progress-and-certificates-9">{{ xpToNext }} XP to Level {{ nextLevel }}</div>
@@ -1004,7 +1008,7 @@
   <div class="course-builder-1">
     <div class="course-builder-2">
       <div class="course-builder-3"><span class="course-builder-4" style="background:{{ pubBg }};color:{{ pubFg }}">{{ pubLabel }}</span><span class="ui-13">Autosaved just now</span></div>
-      <input maxlength="120" class="course-builder-5" value="{{ bTitle }}" on-input="{{ setBTitle }}">
+      <input maxlength="120" class="course-builder-5" aria-label="Course title" value="{{ bTitle }}" on-input="{{ setBTitle }}">
     </div>
     <button class="ui-60" on-click="{{ previewCourse }}">Preview</button>
     <button class="course-builder-6 hover-8" on-click="{{ publish }}">{{ publishLabel }}</button>
@@ -1272,9 +1276,9 @@
 <sf-if value="{{ isQbank }}">
 <div class="admin-settings-16" data-screen-label="Question bank">
   <div class="ui-65">
-    <div><h1 class="ui-66">Question bank</h1><div class="ui-29">{{ qCount }} questions. Filter to find what you need, click a question to see it in full, or tick several to bundle them into a quiz.</div></div>
+    <div><h1 class="ui-66">Question bank</h1><div class="ui-29">{{ qCount }} questions. Metadata groups them: filter by it to find a set, click a question to see it in full, or tick several to bundle them into an assessment.</div></div>
     <div class="qb-head-actions">
-      <button class="question-bank-8 hover-14" on-click="{{ qbOpenBulk }}" title="CSV with question, type, options, correct answer, explanation, category, difficulty, skill, Bloom level and tags. Every row is checked; rejected rows come back with a reason.">Upload CSV</button>
+      <button class="question-bank-8 hover-14" on-click="{{ qbOpenBulk }}" title="CSV with Metadata, Question Type, Marks, QuestionText, up to five answer options and up to five correct answers. Every row is checked; rejected rows come back with a reason.">Upload CSV</button>
       <button class="sf-link" on-click="{{ qbTemplate }}">Template</button>
       <button class="sf-link" on-click="{{ qbExport }}">Export</button>
       <button class="question-bank-1 hover-13" on-click="{{ openQModal }}">+ Add question</button>
@@ -1283,7 +1287,7 @@
   <div class="qb-stats"><sf-for list="{{ qbStats }}" as="x"><button class="qb-stat" on-click="{{ x.pick }}"><span class="qb-sv" style="color:{{ x.c }}">{{ x.v }}</span><span class="ui-6">{{ x.l }}</span></button></sf-for></div>
   <div class="qb-filters ui-70">
     <div class="qb-frow">
-      <label class="question-bank-11 qb-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#526B7A" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input maxlength="80" class="ui-84" value="{{ qbQ }}" on-input="{{ setQbQ }}" placeholder="Search question text, category or author"></label>
+      <label class="question-bank-11 qb-search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#526B7A" stroke-width="2.4"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input maxlength="80" class="ui-84" value="{{ qbQ }}" on-input="{{ setQbQ }}" placeholder="Search question text, metadata or author"></label>
       <span class="sf-grow"></span>
       <label class="qb-sort"><span class="ui-6">Sort</span><sf-select class="ovl-31" value="{{ qbSort }}" on-change="{{ setQbSort }}"><sf-for list="{{ qbSortOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select></label>
     </div>
@@ -1310,7 +1314,7 @@
     <sf-for list="{{ qbRows }}" as="q">
       <div class="qb-row" style="background:{{ q.rowBg }}">
         <button class="question-bank-14" on-click="{{ q.toggle }}" style="border:2px solid {{ q.boxBd }};background:{{ q.boxBg }};color:#FFFFFF" aria-label="Select">{{ q.tick }}</button>
-        <span class="qb-qcell"><button class="qb-q" on-click="{{ q.open }}" style="opacity:{{ q.op }}"><span class="qb-qt">{{ q.text }}</span><span class="qb-qm"><span class="sf-code">{{ q.ref }}</span><span>{{ q.cat }}</span><span>·</span><span>{{ q.skill }}</span><span>·</span><span>{{ q.bloom }}</span><span>·</span><span>{{ q.author }}</span><sf-if value="{{ q.hasMedia }}"><span class="qb-media">{{ q.media }}</span></sf-if></span></button><span class="qb-tags"><sf-for list="{{ q.tags }}" as="t"><button class="qb-tag" on-click="{{ t.pick }}">{{ t.t }}</button></sf-for></span></span>
+        <span class="qb-qcell"><button class="qb-q" on-click="{{ q.open }}" style="opacity:{{ q.op }}"><span class="qb-qt">{{ q.text }}</span><span class="qb-qm"><span class="sf-code">{{ q.ref }}</span><span>{{ q.marksLabel }}</span><span>·</span><span>{{ q.author }}</span><sf-if value="{{ q.hasMedia }}"><span class="qb-media">{{ q.media }}</span></sf-if></span></button><span class="qb-tags"><sf-for list="{{ q.tags }}" as="t"><button class="qb-tag" on-click="{{ t.pick }}">{{ t.t }}</button></sf-for></span></span>
         <span><span class="qb-type" style="background:{{ q.tBg }};color:{{ q.tFg }}"><b>{{ q.tGlyph }}</b>{{ q.tShort }}</span></span>
         <span class="qb-diff" style="color:{{ q.dFg }}"><i style="background:{{ q.dDot }}"></i>{{ q.diff }}</span>
         <span class="qb-used" title="{{ q.usedTitle }}"><sf-if value="{{ q.usedOn }}"><span class="ui-95">{{ q.used }}</span></sf-if><sf-if value="{{ q.usedMuted }}"><span class="qb-unused">{{ q.used }}</span></sf-if><span class="ui-6 qb-usub">{{ q.usedSub }}</span></span>
@@ -1358,6 +1362,13 @@
   </div>
   <div class="quiz-builder-2">
     <div class="ui-23">
+      <div class="ui-70 bt-pad bt-col qd-meta">
+        <div class="sf-label-row"><span class="ui-8">Add questions by metadata</span><button class="sf-link" on-click="{{ addFromBank }}">Pick individual questions in the bank →</button></div>
+        <div class="ui-6">Each line is a Metadata group in the question bank. Add a whole group in one click; the assessment keeps a link to the bank questions, so a correction made in the bank reaches it.</div>
+        <sf-if value="{{ qdMetaHas }}"><input maxlength="80" class="ovl-21" value="{{ qdMetaQ }}" on-input="{{ setQdMetaQ }}" placeholder="Search metadata, e.g. Telephone Etiquette" aria-label="Search metadata"></sf-if>
+        <sf-for list="{{ qdMetaGroups }}" as="g"><div class="bt-trow"><span class="ui-12"><span class="ui-95">{{ g.name }}</span><span class="ui-6">{{ g.sub }}</span></span><span class="sf-row-actions"><sf-if value="{{ g.hasAny }}"><button class="ui-60" on-click="{{ g.remove }}">Remove group</button></sf-if><button class="ui-82" on-click="{{ g.add }}" disabled="{{ g.full }}">{{ g.label }}</button></span></div></sf-for>
+        <sf-if value="{{ qdMetaNone }}"><div class="ui-6">No questions have metadata yet. Upload questions with a Metadata column in the question bank, or add Metadata to a question when you edit it.</div></sf-if>
+      </div>
       <div class="quiz-builder-3">{{ qdCountLabel }}</div>
       <sf-for list="{{ draftQs }}" as="q">
         <div class="quiz-builder-4">
@@ -1385,7 +1396,8 @@
         </sf-for>
       </div>
       <div class="asm-dyn">
-        <div class="quiz-builder-20"><span class="quiz-builder-21">Dynamic assessment<span class="asm-sub">Show each learner a random set of the selected questions</span></span><button class="ui-93" role="switch" aria-checked="{{ dynToggle.on }}" on-click="{{ dynToggle.toggle }}" style="background:{{ dynToggle.track }}" aria-label="Dynamic assessment"><span class="ui-94" style="left:{{ dynToggle.knob }}"></span></button></div>
+        <div class="ui-92"><span class="ui-5">Assessment type</span><div class="ui-63"><sf-for list="{{ modeOpts }}" as="o"><button class="quiz-builder-16" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div></div>
+        <sf-if value="{{ qdStatic }}"><div class="asm-note">{{ qdStaticNote }}</div></sf-if>
         <sf-if value="{{ qd.dynamic }}">
           <div class="ui-92"><span class="ui-5">Questions per attempt</span><div class="asm-draw"><input class="asm-num" type="number" min="1" max="{{ qdPoolSize }}" value="{{ qdDraw }}" on-input="{{ setDrawCount }}"><span>of {{ qdPoolSize }} selected</span></div></div>
           <div class="asm-note" data-warn="{{ dynWarn }}">{{ dynNote }}</div>
@@ -1851,7 +1863,7 @@
   <div class="ui-65"><div><h1 class="ui-66">Certificates</h1><div class="ui-29">Upload a background, then drag the fields into place. Name, course, date and score fill in automatically when a learner downloads their certificate.</div></div><button class="ui-82" on-click="{{ ctSample }}">Download sample</button></div>
   <div class="ct-grid">
     <div class="ui-12">
-      <div class="ct-canvas" on-pointermove="{{ ctMove }}" on-pointerup="{{ ctUp }}" on-pointerleave="{{ ctUp }}" on-click="{{ ctPlace }}">
+      <div class="ct-canvas" style="aspect-ratio:{{ ctAspect }};width:{{ ctWidth }};margin:0 auto" on-dragover="{{ ctDragOverFn }}" on-drop="{{ ctDrop }}" on-pointermove="{{ ctMove }}" on-pointerup="{{ ctUp }}" on-pointerleave="{{ ctUp }}" on-click="{{ ctPlace }}">
         <sf-if value="{{ ctHasBg }}"><img class="ct-bg" src="{{ ctBg }}" alt="" draggable="false"></sf-if>
         <sf-for list="{{ ctFields }}" as="f"><sf-if value="{{ f.show }}"><span class="ct-f" on-pointerdown="{{ f.down }}" on-click="{{ f.pick }}" style="left:{{ f.x }};top:{{ f.y }};font-size:{{ f.size }};color:{{ f.color }};font-weight:{{ f.weight }};outline:{{ f.ring }}">{{ f.text }}</span></sf-if></sf-for>
       </div>
@@ -1859,7 +1871,7 @@
     </div>
     <div class="ui-70 bt-pad bt-col">
       <div class="ui-8">Background</div>
-      <div class="ui-87"><label class="asm-upload-btn">Upload PNG or JPG<input class="asm-file" type="file" accept="image/png,image/jpeg" on-change="{{ ctPick }}"></label><button class="sf-link" on-click="{{ ctDefaultBg }}">Use default</button></div>
+      <label class="lm-drop" data-over="{{ ctDragOver }}" on-dragover="{{ ctDragOverFn }}" on-dragleave="{{ ctDragLeave }}" on-drop="{{ ctDrop }}"><span class="lm-drop-ic" aria-hidden="true">⬆</span><span class="lm-drop-t">Upload your certificate design</span><span class="ui-6">Drag a PNG, JPG, SVG or PDF here, or <u>browse</u>. Any size works: A4 landscape, A4 portrait or your own.</span><input class="asm-file" type="file" accept="image/png,image/jpeg,image/svg+xml,application/pdf,.png,.jpg,.jpeg,.svg,.pdf" on-change="{{ ctPick }}"></label><sf-if value="{{ ctBusy }}"><div class="ui-6">{{ ctBusyMsg }}</div></sf-if><div class="ui-87"><button class="sf-link" on-click="{{ ctDefaultBg }}">Use default</button></div>
       <div class="ui-6">{{ ctBgName }}</div>
       <div class="ui-8 bt-mt">Fields</div>
       <sf-for list="{{ ctFields }}" as="f"><div class="ct-row" style="background:{{ f.rowBg }};border-color:{{ f.rowBd }}"><button class="ct-name" on-click="{{ f.choose }}">{{ f.label }}</button><button class="ui-93" role="switch" aria-checked="{{ f.on }}" on-click="{{ f.toggle }}" style="background:{{ f.track }}" aria-label="{{ f.label }}"><span class="ui-94" style="left:{{ f.knob }}"></span></button></div></sf-for>
@@ -2227,7 +2239,11 @@
         <label class="ui-61"><span class="ui-5">Password for new accounts and admin resets</span><input class="ovl-21" maxlength="40" value="{{ pfD.password }}" on-input="{{ setPfPw }}"></label>
         <label class="ui-61"><span class="ui-5">Due date for new assignments and approved requests (days from today)</span><input class="ovl-21" type="number" min="1" max="365" value="{{ pfD.dueDays }}" on-input="{{ setPfDue }}"></label>
         <label class="ui-61"><span class="ui-5">Essential training for new joiners (working days, default for new courses)</span><input class="ovl-21" type="number" min="1" max="365" value="{{ pfD.essDays }}" on-input="{{ setPfEss }}"></label>
-        <label class="ui-61"><span class="ui-5">Sign people out after inactivity (minutes; 0 = never; default 30)</span><input class="ovl-21" type="number" min="0" max="480" value="{{ pfIdle }}" on-input="{{ setPfIdle }}"></label>
+        <label class="ui-61"><span class="ui-5">Sign people out after inactivity (minutes; 0 = never; never less than 45 when connected)</span><input class="ovl-21" type="number" min="0" max="480" value="{{ pfIdle }}" on-input="{{ setPfIdle }}"></label>
+        <fieldset class="weekend-days"><legend class="ui-5">Weekend days</legend>
+          <p class="ui-6">Choose the days to skip for essential-training deadlines. Batch calendars have their own settings.</p>
+          <div class="ui-63"><sf-for list="{{ pfWkDays }}" as="o"><button type="button" class="ovl-25" aria-pressed="{{ o.selected }}" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div>
+        </fieldset>
         <sf-if value="{{ pfDirty }}"><div class="ui-87"><button class="ui-60" on-click="{{ pfDiscard }}">Discard</button><button class="ui-91" on-click="{{ pfSave }}">Save defaults</button></div></sf-if></div>
       <div class="ui-70 bt-pad bt-col"><div class="ui-8">Everything else you can customise</div>
         <sf-for list="{{ pfWhere }}" as="w"><button class="pf-where" on-click="{{ w.go }}"><span class="ui-12"><span class="ui-95">{{ w.t }}</span><span class="ui-6">{{ w.d }}</span></span><span class="set-go">→</span></button></sf-for></div>
@@ -2809,7 +2825,7 @@
     <div class="ui-20">
       <label class="ui-61"><span class="ui-5">Portal name</span><input maxlength="120" class="ui-62" value="{{ brandName }}" on-input="{{ setBrandName }}"></label>
       <div class="ui-92"><span class="ui-5">Accent color</span><div class="ui-67"><sf-for list="{{ brandSwatches }}" as="w"><button class="branding-1" on-click="{{ w.pick }}" aria-label="Accent colour {{ w.c }}" title="{{ w.c }}" style="border:3px solid {{ w.ring }};background:{{ w.c }}"></button></sf-for></div></div>
-      <div class="ui-61"><span class="ui-5">Logo</span><button class="branding-2" on-click="{{ uploadLogo }}">Drop a PNG or JPG, or <span class="branding-3">browse</span></button></div>
+      <div class="ui-61"><span class="ui-5">Logo</span><sf-if value="{{ brLogoOn }}"><div class="sf-img-prev" data-kind="icon"><img src="{{ brLogoSrc }}" alt="Current logo" style="width:auto;max-width:160px;height:56px;object-fit:contain"><button class="asm-remove" on-click="{{ brLogoClear }}">Remove</button></div></sf-if><label class="branding-2" style="position:relative;display:block">Drop a PNG, JPG or WebP, or <span class="branding-3">browse</span><input class="asm-file" type="file" accept="image/png,image/jpeg,image/webp" on-change="{{ brLogoPick }}" aria-label="Upload logo"></label><span class="ui-6">It is shrunk to fit (up to 400 × 120 px). SVG isn’t accepted because it can carry scripts.</span></div>
       <label class="ui-61"><span class="ui-5">Sign-in message</span><textarea maxlength="2000" class="ui-64" value="{{ brandMsg }}" on-input="{{ setBrandMsg }}" rows="2"></textarea></label>
       <button class="branding-4" on-click="{{ saveBrand }}">Save branding</button>
     </div>
@@ -2817,7 +2833,7 @@
   <div class="branding-5">
     <div class="branding-6">
       <div class="branding-7">SIGN-IN PREVIEW</div>
-      <div class="ui-38"><span class="branding-8" style="background:{{ brandAccent }}">S</span><span class="branding-9">{{ brandName }}</span></div>
+      <div class="ui-38"><sf-if value="{{ brLogoOn }}"><img src="{{ brLogoSrc }}" alt="" style="display:block;height:36px;width:auto;max-width:120px;object-fit:contain"></sf-if><sf-if value="{{ brLogoOff }}"><span class="branding-8" style="background:{{ brandAccent }}">S</span></sf-if><span class="branding-9">{{ brandName }}</span></div>
       <div class="branding-10">{{ brandMsg }}</div>
       <div class="branding-11">name@company.com</div>
       <div class="branding-12" style="background:{{ brandAccent }}">Continue with SSO</div>
@@ -2893,13 +2909,13 @@
   <div class="ovl-1" on-click="{{ stop }}">
     <div class="ovl-17 ca-modal" on-click="{{ stop }}" role="dialog" aria-label="Upload questions">
       <div class="ui-41"><div><div class="create-course-4">QUESTION BANK</div><h2 class="ovl-3">Upload questions</h2></div><button class="ovl-4" on-click="{{ qbCloseBulk }}">✕</button></div>
-      <div class="ca-step"><span class="ca-n">1</span><div class="ui-12"><div class="ui-95">Download the template</div><div class="ui-6">Types you can upload here: multiple choice, multiple select, true/false, fill in the blank (mark the blank with ___), written answer and Likert. Correct answer is the option letter (A;C for several). Tags are separated with ;</div></div><button class="ui-82 sf-export" on-click="{{ qbTemplate }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Template</button></div>
+      <div class="ca-step"><span class="ca-n">1</span><div class="ui-12"><div class="ui-95">Download the template</div><div class="ui-6">One row per question. Metadata* groups questions (e.g. Post Assessment Telephone Etiquette 2026), Marks* is what the question is worth, QuestionText*, AnswerOption1*–5 (at least two for choice questions) and CorrectAnswer1*–5 (the text of the correct option; several for multiple select). Question Type is optional: multiple choice, multiple select, true / false, fill in the blank or written answer. Left empty, it is worked out from the options and answers.</div></div><button class="ui-82 sf-export" on-click="{{ qbTemplate }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Template</button></div>
       <div class="ca-step"><span class="ca-n">2</span><div class="ui-12"><div class="ui-95">Choose your file</div><div class="ca-file"><label class="asm-upload-btn">Choose file<input class="asm-file" type="file" accept=".csv,text/csv" on-change="{{ qbPick }}"></label><span class="ui-6">CSV · up to 10 MB</span><span class="ui-55">{{ qbB.name }}</span><sf-if value="{{ qbBNoFile }}"><span class="ui-6">No file chosen</span></sf-if></div></div></div>
-      <div class="ca-step"><span class="ca-n">3</span><div class="ui-12"><div class="ui-95">Import</div><div class="ui-6">Valid rows are added to the bank with their metadata; duplicates and errors are listed with a reason.</div></div><button class="ui-91" on-click="{{ qbImport }}" disabled="{{ qbBNoFile }}">Import</button></div>
+      <div class="ca-step"><span class="ca-n">3</span><div class="ui-12"><div class="ui-95">Import</div><div class="ui-6">Valid rows are added to the bank under their metadata. A question already in the bank under the same metadata, and any row with an error, is listed with a reason.</div></div><button class="ui-91" on-click="{{ qbImport }}" disabled="{{ qbBNoFile }}">Import</button></div>
       <sf-if value="{{ qbBMsg }}"><div class="sf-login-err" role="alert">{{ qbB.msg }}</div></sf-if>
       <sf-if value="{{ qbBHasRes }}">
         <sf-if value="{{ qbRes.hasOk }}"><div class="ca-ok" role="status">✓ {{ qbRes.okLine }}</div></sf-if>
-        <sf-if value="{{ qbRes.hasBad }}"><div class="ca-bad" role="alert"><div class="sf-label-row"><span class="ui-95">✕ {{ qbRes.badLine }}</span><button class="ui-82 sf-export" on-click="{{ qbRejects }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Download rejected rows</button></div><sf-for list="{{ qbRes.badRows }}" as="r"><div class="ca-badrow"><span class="ui-55">{{ r.n }}</span><span>{{ r.why }}</span></div></sf-for><div class="ui-6">{{ qbRes.more }}</div></div></sf-if>
+        <sf-if value="{{ qbRes.hasBad }}"><div class="ca-bad" role="alert"><div class="sf-label-row"><span class="ui-95">✕ {{ qbRes.badLine }}</span><button class="ui-82 sf-export" on-click="{{ qbRejects }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Download rejected rows</button></div><sf-for list="{{ qbRes.badRows }}" as="r"><div class="ca-badrow"><span class="ui-55">{{ r.n }}</span><span>{{ r.why }}</span></div></sf-for><div class="ui-6">{{ qbRes.more }}</div><div class="ui-6">The good rows were added. Download the rejected rows, correct them (the reason is in the first column) and upload that file again: it uses the same columns, and rows already in the bank are skipped as duplicates.</div></div></sf-if>
         <button class="sf-link bt-left" on-click="{{ qbResetBulk }}">Upload another file</button>
       </sf-if>
       <div class="ovl-26"><button class="ui-60" on-click="{{ qbCloseBulk }}">Close</button></div>
@@ -3344,7 +3360,7 @@
       <sf-if value="{{ modIsLink }}"><label class="ui-61"><span class="ui-8">{{ modLinkLabel }}</span><input maxlength="2048" class="ovl-21" value="{{ md.url }}" on-input="{{ setMdUrl }}" placeholder="{{ modLinkPh }}"><span class="ui-6">{{ modLinkNote }}</span></label></sf-if>
       <sf-if value="{{ modIsQuiz }}">
         <label class="ui-61"><span class="ui-8">Assessment</span><sf-select class="ovl-31" value="{{ modQuizVal }}" on-change="{{ setMdQuiz }}"><sf-for list="{{ modQuizOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select><span class="ui-6">{{ modQuizSummary }}</span></label>
-        <div class="ovl-22">Need a new one? <button class="sf-link" on-click="{{ buildQuizFromLcms }}">Build an assessment from the question bank →</button> Pick the questions, set the pass mark, attempts and randomisation, and it's added here when you save.</div>
+        <div class="ovl-22">Need a new one? <button class="sf-link" on-click="{{ buildQuizFromLcms }}">Build an assessment from the question bank →</button> Choose Static (everyone sees all questions) or Dynamic (a random set from the pool), add questions by metadata, set the pass mark, attempts and randomisation, and it is added here when you save.</div>
       </sf-if>
       <sf-if value="{{ modIsKp }}"><div class="kp-box">
         <div class="ui-61"><span class="ui-8">Kirkpatrick level</span><div class="ui-87"><sf-for list="{{ mdLevels }}" as="o"><button class="ovl-30" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div><span class="ui-6">{{ mdLevelQ }}</span></div>
@@ -3694,6 +3710,7 @@
               <input maxlength="120" class="ovl-21" value="{{ o.v }}" on-input="{{ o.set }}" placeholder="Option text">
             </div>
           </sf-for>
+          <div class="ui-87"><sf-if value="{{ qmCanAddOpt }}"><button class="asm-add" on-click="{{ addOpt }}">+ Add option</button></sf-if><sf-if value="{{ qmCanDropOpt }}"><button class="sf-link" on-click="{{ dropOpt }}">Remove last option</button></sf-if></div>
         </div>
       </sf-if>
       <sf-if value="{{ qmImgOpts }}">
@@ -3777,15 +3794,11 @@
           </sf-if>
         </sf-if>
       </div>
+      <label class="ui-61"><span class="ui-8">Metadata</span><input maxlength="160" class="ovl-21" list="qm-metas" value="{{ qm.meta }}" on-input="{{ setQmMeta }}" placeholder="e.g. Post Assessment Telephone Etiquette 2026"><datalist id="qm-metas"><sf-for list="{{ qmMetaOpts }}" as="o"><option value="{{ o }}"></option></sf-for></datalist><span class="ui-6">Groups questions, so you can pick them together when you build an assessment.</span></label>
       <div class="ovl-23">
-        <label class="ui-61"><span class="ui-8">Topic</span><sf-select class="ovl-24" value="{{ qm.topic }}" on-change="{{ setQmTopic }}"><sf-for list="{{ qmTopicOptions }}" as="o"><option value="{{ o }}">{{ o }}</option></sf-for></sf-select></label>
+        <sf-if value="{{ qmNotWritten }}"><label class="ui-61"><span class="ui-8">Marks</span><input class="ovl-21" type="number" min="0.5" max="100" step="0.5" value="{{ qm.marks }}" on-input="{{ setQmMarks }}"></label></sf-if>
         <div class="ui-61"><span class="ui-8">Difficulty</span><div class="ui-63"><sf-for list="{{ qmDiffs }}" as="o"><button class="ovl-25" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div></div>
       </div>
-      <div class="ovl-23">
-        <label class="ui-61"><span class="ui-8">Skill</span><input maxlength="120" class="ovl-21" list="qm-skills" value="{{ qm.skill }}" on-input="{{ setQmSkill }}" placeholder="e.g. Coaching"><datalist id="qm-skills"><sf-for list="{{ qmSkillOpts }}" as="o"><option value="{{ o }}"></option></sf-for></datalist></label>
-        <label class="ui-61"><span class="ui-8">Bloom level</span><sf-select class="ovl-24" value="{{ qm.bloom }}" on-change="{{ setQmBloom }}"><sf-for list="{{ qmBlooms }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sf-for></sf-select></label>
-      </div>
-      <label class="ui-61"><span class="ui-8">Tags · separate with commas</span><input maxlength="120" class="ovl-21" value="{{ qm.tagsText }}" on-input="{{ setQmTags }}" placeholder="e.g. scenario, grow-model, q4-refresh"></label>
       <div class="ovl-26">
         <button class="ui-60" on-click="{{ closeQModal }}">Cancel</button>
         <button class="ovl-27" on-click="{{ saveQ }}">{{ qmSaveLabel }}</button>
@@ -3799,16 +3812,16 @@
     <div class="ovl-28" on-click="{{ stop }}">
       <div class="ui-41"><h2 class="ovl-3">{{ udTitle }}</h2><button class="ovl-4" on-click="{{ closeUserModal }}">✕</button></div>
       <div class="ovl-23">
-        <label class="ui-61"><span class="ui-8">Full name</span><input maxlength="120" class="ovl-29" value="{{ ud.name }}" on-input="{{ setUdName }}"></label>
-        <label class="ui-61"><span class="ui-8">Work email</span><input maxlength="254" class="ovl-29" value="{{ ud.email }}" on-input="{{ setUdEmail }}" placeholder="name@company.com"></label>
+        <label class="ui-61"><span class="ui-8">Full name</span><input maxlength="80" class="ovl-29" aria-invalid="{{ udBad.name }}" style="border:1.5px solid {{ udBd.name }};background:{{ udBg.name }}" value="{{ ud.name }}" on-input="{{ setUdName }}" autocomplete="off"><sf-if value="{{ udMsg.name }}"><span class="ui-6" style="color:#B42318">{{ udMsg.name }}</span></sf-if></label>
+        <label class="ui-61"><span class="ui-8">Work email</span><input maxlength="254" class="ovl-29" aria-invalid="{{ udBad.email }}" style="border:1.5px solid {{ udBd.email }};background:{{ udBg.email }}" type="email" inputmode="email" autocapitalize="off" spellcheck="false" value="{{ ud.email }}" on-input="{{ setUdEmail }}" placeholder="name@company.com"><sf-if value="{{ udMsg.email }}"><span class="ui-6" style="color:#B42318">{{ udMsg.email }}</span></sf-if></label>
       </div>
       <div class="ovl-23">
-        <label class="ui-61"><span class="ui-8">Employee ID</span><input maxlength="40" class="ovl-29" value="{{ ud.empId }}" on-input="{{ setUdEmp }}" placeholder="e.g. NW-1015"></label>
-        <label class="ui-61"><span class="ui-8">Phone number</span><input maxlength="15" class="ovl-29" type="tel" value="{{ ud.phone }}" on-input="{{ setUdPhone }}" placeholder="+1 555 0100"></label>
+        <label class="ui-61"><span class="ui-8">Employee ID</span><input maxlength="30" class="ovl-29" aria-invalid="{{ udBad.empId }}" style="border:1.5px solid {{ udBd.empId }};background:{{ udBg.empId }}" autocapitalize="characters" spellcheck="false" value="{{ ud.empId }}" on-input="{{ setUdEmp }}" placeholder="e.g. EMP-1015"><sf-if value="{{ udMsg.empId }}"><span class="ui-6" style="color:#B42318">{{ udMsg.empId }}</span></sf-if></label>
+        <label class="ui-61"><span class="ui-8">Phone number</span><input maxlength="20" class="ovl-29" aria-invalid="{{ udBad.phone }}" style="border:1.5px solid {{ udBd.phone }};background:{{ udBg.phone }}" type="tel" inputmode="tel" value="{{ ud.phone }}" on-input="{{ setUdPhone }}" placeholder="+91 98765 43210"><sf-if value="{{ udMsg.phone }}"><span class="ui-6" style="color:#B42318">{{ udMsg.phone }}</span></sf-if></label>
       </div>
       <div class="ovl-23">
-        <label class="ui-61"><span class="ui-8">Designation</span><input maxlength="120" class="ovl-29" value="{{ ud.designation }}" on-input="{{ setUdDesig }}" placeholder="e.g. CS Specialist"></label>
-        <label class="ui-61"><span class="ui-8">Date of joining</span><input class="ovl-29" type="date" value="{{ ud.joined }}" on-input="{{ setUdJoined }}"></label>
+        <label class="ui-61"><span class="ui-8">Designation</span><input maxlength="60" class="ovl-29" aria-invalid="{{ udBad.designation }}" style="border:1.5px solid {{ udBd.designation }};background:{{ udBg.designation }}" value="{{ ud.designation }}" on-input="{{ setUdDesig }}" placeholder="e.g. CS Specialist"><sf-if value="{{ udMsg.designation }}"><span class="ui-6" style="color:#B42318">{{ udMsg.designation }}</span></sf-if></label>
+        <label class="ui-61"><span class="ui-8">Date of joining</span><input class="ovl-29" aria-invalid="{{ udBad.joined }}" style="border:1.5px solid {{ udBd.joined }};background:{{ udBg.joined }}" type="date" value="{{ ud.joined }}" on-input="{{ setUdJoined }}"><sf-if value="{{ udMsg.joined }}"><span class="ui-6" style="color:#B42318">{{ udMsg.joined }}</span></sf-if></label>
       </div>
       <div class="ui-61"><span class="ui-8">Gender</span><div class="ui-87"><sf-for list="{{ udGenders }}" as="o"><button class="ovl-30" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div></div>
       <div class="ui-61"><span class="ui-8">Terms accepted</span><div class="ui-87"><sf-for list="{{ udTerms }}" as="o"><button class="ovl-30" on-click="{{ o.pick }}" style="border:1px solid {{ o.border }};background:{{ o.bg }};color:{{ o.fg }}">{{ o.label }}</button></sf-for></div></div>
@@ -3836,6 +3849,6 @@
 
 <script src="js/config.js"></script>
 <script src="js/boot.js"></script>
-<script src="js/app.0b408c6ab8b3.js"></script>
-</body>
+<script src="js/app.4ebd0ddaa231.js"></script>
+    </body>
 </html>

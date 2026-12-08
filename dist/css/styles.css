@@ -1826,17 +1826,6 @@ html:has(.sf-l2),body:has(.sf-l2){height:100%;overflow:hidden}
   .sf-l2-brand .sf-l2-logo{width:40px;height:40px;font-size:22px;border-radius:12px}.sf-l2-brand .sf-l2-name{font-size:26px}.sf-l2-tag{display:none}
   .sf-l2-side{width:100%}.sf-l2-card{max-width:none;padding:20px 18px;gap:10px;border-radius:24px}.sf-l2-h{font-size:22px}
 }
-@media(max-height:700px){.sf-l2-card{gap:8px;padding:18px 20px}.sf-l2-h{font-size:21px}.sf-in{height:40px}.sf-login-btn{height:42px}.sf-check{margin:0}}
-/* Short screens: keep demo accounts visible, tighten the card instead. */
-@media(max-height:660px){
-  .sf-l2{padding-top:10px!important;padding-bottom:10px!important}
-  .sf-l2-card{gap:6px!important;padding:14px 20px!important}
-  .sf-l2-card .sf-l2-h{font-size:19px}.sf-l2-card .sf-l2-h::after{display:none!important}
-  .sf-l2-label{font-size:11px}.sf-in{height:36px!important;padding-top:0;padding-bottom:0}.sf-login-btn{height:38px!important}
-  .sf-demo2{padding-top:6px;gap:4px}.sf-demo2-b{padding:5px 4px;min-height:28px;flex-shrink:0}.sf-demo2-n{display:none}
-  .sf-check{margin:0;padding:0}
-}
-@media(max-height:520px){.sf-l2-brand{display:none!important}}
 
 /* ---------- Mobile: two-row header, stacking layouts, scrollable wide tables ---------- */
 @media(max-width:760px){
@@ -2280,3 +2269,82 @@ html:has(.sf-l2),body:has(.sf-l2){height:100%;overflow:hidden}
 @media (max-width:760px){.db-period{grid-column:1/-1}.db-period .ovl-21{width:100%}}
 /* v41.18: on phones, messages appear at the top (under the header) instead of covering buttons such as Resume */
 @media (max-width:760px){.ovl-33,.ovl-33-up{top:calc(108px + env(safe-area-inset-top));bottom:auto}}
+/* ---------- v41.22: sign-in refresh ----------
+   Same screens, calmer card: sentence-case labels, icons inside the fields, a show/hide eye, "Remember me" and
+   "Forgot password?" on one line, a spinner while signing in, and notices that look like notices (not errors). */
+.sf-l2-card{max-width:420px;padding:34px 34px 30px;gap:18px;border-radius:28px;background:rgba(255,255,255,.94);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);border:1px solid rgba(255,255,255,.85);box-shadow:0 32px 80px rgba(22,50,79,.26),0 1px 0 rgba(255,255,255,.7) inset;transition:none}
+.sf-l2-card:hover{transform:none;box-shadow:0 32px 80px rgba(22,50,79,.26),0 1px 0 rgba(255,255,255,.7) inset}
+.sf-l2-head{display:flex;flex-direction:column;gap:6px}
+.sf-l2-card .sf-l2-h{margin:0;font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.15}
+.sf-l2-card .sf-l2-msg{margin:0;font-size:14.5px;line-height:1.5;color:#526B7A}
+.sf-field{display:flex;flex-direction:column;gap:7px}
+.sf-l2-label{font-size:13.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#2B4660}
+.sf-fld{position:relative;display:block}
+.sf-fld-ic{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#6B8396;pointer-events:none;transition:color .15s}
+.sf-fld:focus-within .sf-fld-ic{color:#0066A1}
+.sf-l2-card .sf-in{height:50px;padding:0 16px 0 46px;border:1.5px solid #D2DEE8;border-radius:14px;background:#F7FAFC;font-size:15px;color:#16324F;transition:border-color .15s,box-shadow .15s,background .15s}
+.sf-l2-card .sf-in::placeholder{color:#5C7587}
+.sf-l2-card .sf-in:hover{border-color:#B7C9D8}
+.sf-l2-card .sf-in:focus,.sf-l2-card .sf-in:focus-visible{border-color:#0066A1;background:#FFFFFF;box-shadow:0 0 0 4px rgba(0,102,161,.16);outline:2px solid transparent!important;outline-offset:0}
+.sf-l2-card .sf-in-pw{padding-right:54px}
+.sf-pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:10px;background:none;color:#526B7A;cursor:pointer;padding:0}
+.sf-pw-eye:hover{background:#EAF1F6;color:#16324F}
+.sf-caps{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#92400E;background:#FEF3C7;border-radius:8px;padding:5px 10px}
+.sf-l2-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;margin-top:-4px}
+.sf-l2-row .sf-check{align-self:center;font-size:14px;font-weight:500;min-height:32px;white-space:nowrap}
+.sf-check-box{border-color:#9DB2C3;background:#FFFFFF;transition:background .15s,border-color .15s}
+.sf-check:hover .sf-check-box{border-color:#16324F}
+.sf-check[aria-checked="true"] .sf-check-box{background:#16324F;border-color:#16324F}
+.sf-forgot{font-size:13.5px;font-weight:600;color:#0066A1;min-height:32px;white-space:nowrap}
+.sf-forgot:hover,.sf-back:hover{text-decoration:underline;text-underline-offset:3px}
+.sf-l2-card .sf-back{display:inline-flex;align-items:center;gap:6px;margin:-6px 0 -4px;min-height:32px;font-size:14px;font-weight:600;color:#526B7A}
+.sf-l2-card .sf-back:hover{color:#16324F}
+.sf-l2-card .sf-login-btn{height:50px;border-radius:14px;font-size:15.5px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 8px 18px rgba(22,50,79,.22)}
+.sf-l2-card .sf-login-btn:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(22,50,79,.28)}
+.sf-l2-card .sf-login-btn:active{transform:none;box-shadow:0 4px 10px rgba(22,50,79,.2)}
+.sf-l2-card .sf-login-btn[disabled]{opacity:.85;cursor:progress;transform:none;box-shadow:none}
+.sf-spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.45);border-top-color:#FFFFFF;animation:sf-spin .7s linear infinite}
+@keyframes sf-spin{to{transform:rotate(360deg)}}
+.sf-l2-card .sf-login-err,.sf-l2-card .sf-login-info{display:flex;align-items:flex-start;gap:9px;border-radius:12px;padding:11px 13px;font-size:13.5px;line-height:1.45}
+.sf-l2-card .sf-login-err svg,.sf-l2-card .sf-login-info svg{flex:none;margin-top:1px}
+.sf-l2-card .sf-login-err{background:#FDECEC;color:#9B2C2C;border:1px solid #F4C7C7}
+.sf-l2-card .sf-login-info{background:#EAF3FA;color:#16405F;border:1px solid #CFE2F1}
+.sf-sent-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:#E3F1EE;color:#007A4D}
+.sf-l2-card .sf-demo2{margin-top:2px}
+/* phones: full-width card; if the keyboard leaves too little room the page scrolls instead of cutting the button off */
+@media(max-width:900px){
+  .sf-l2{overflow-y:auto;justify-content:flex-start}
+  .sf-l2-brand{margin-top:auto}.sf-l2-side{margin-bottom:auto}
+  .sf-l2-card{max-width:none;padding:24px 20px 22px;gap:14px;border-radius:24px}
+  .sf-l2-card .sf-l2-h{font-size:24px}
+  .sf-l2-card .sf-in{font-size:16px}   /* 16px stops iPhones zooming the page when a field is tapped */
+}
+@media(max-width:360px){.sf-l2-card{padding:20px 16px 18px}.sf-l2-row .sf-check,.sf-forgot{font-size:13px}.sf-l2-row{gap:2px 8px}}
+
+/* v41.23: short windows. The card keeps its comfortable size and stays centred; if the window is really too short, the sign-in area scrolls
+   (it used to squash the card to 36 px fields and pin it to the top edge). The page itself is locked on this screen, so .sf-l2 scrolls. */
+.sf-l2{align-items:start!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain}
+@media(min-width:901px){.sf-l2-side{margin-block:auto}}
+@media(max-height:760px){.sf-l2{padding-top:32px!important;padding-bottom:32px!important}}
+@media(max-height:600px){.sf-l2{padding-top:24px!important;padding-bottom:24px!important}.sf-l2-brand{margin-top:0!important}}
+
+.weekend-days { min-width: 0; margin: 0; padding: 0; border: 0; }
+.weekend-days .ui-63 { flex-wrap: wrap; }
+.weekend-days button { min-width: 44px; min-height: 44px; }
+
+@media (max-width: 640px) {
+  .question-bank-14, .qb-tag, .course-builder-18, .course-builder-21 { min-width: 36px; min-height: 36px; }
+  .course-builder-20 { grid-template-columns: minmax(0, 1fr); }
+  .course-builder-2 { flex-basis: 100%; min-width: 0; }
+  .admin-analytics-5 { grid-template-columns: minmax(0, 1fr); }
+
+  .admin-analytics-20 .sf-label-row { flex-direction: column; align-items: stretch; }
+  .admin-analytics-20 select { width: 100%; min-width: 0; }
+  .admin-analytics-16, .admin-analytics-17 {
+    grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr));
+    gap: 6px; padding: 12px 8px; overflow-wrap: anywhere;
+  }
+  .admin-analytics-17 .ui-40 { white-space: normal; min-width: 0; }
+  .admin-analytics-17 .admin-analytics-19 { display: none; }
+  .admin-analytics-21 { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 42px; }
+}
